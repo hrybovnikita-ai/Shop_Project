@@ -75,9 +75,9 @@ export default function Footer({ onCategoryChange }) {
             <h3>Quick Links</h3>
 
             <a href="/">Home</a>
-            <a href="#products">Shop</a>
-            <a href="#categories">Categories</a>
-            <a href="#about">About Us</a>
+            <a href="/shop">Shop</a>
+            <a href="/shop">Categories</a>
+            <a href="/about">About Us</a>
           </div>
 
           {/* Categories */}
@@ -87,7 +87,7 @@ export default function Footer({ onCategoryChange }) {
             {categories.map((category) => (
               <a
                 key={category}
-                href="#products"
+                href="/shop"
                 onClick={() => onCategoryChange?.(category)}
               >
                 {category}

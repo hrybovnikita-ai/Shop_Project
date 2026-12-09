@@ -1,0 +1,158 @@
+.admin-page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 5%;
+}
+
+.admin-page h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin-bottom: 8px;
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.admin-tabs button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid #414148;
+  background: #202025;
+  color: #fff;
+}
+
+.admin-tabs button[aria-pressed="true"] {
+  border-color: #a3e635;
+  color: #a3e635;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 32px;
+}
+
+.admin-stat {
+  padding: 20px;
+  background: linear-gradient(160deg, #17171b, #101014);
+  border: 1px solid #2a2a30;
+  border-radius: 18px;
+}
+
+.admin-stat span {
+  display: block;
+  color: #9a9aa5;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.admin-stat strong {
+  font-size: 28px;
+  color: #a3e635;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 28px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid #2c2c32;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+.admin-table th {
+  color: #9a9aa5;
+  font-weight: 600;
+}
+
+.admin-form {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin-bottom: 28px;
+  padding: 20px;
+  background: #141417;
+  border: 1px solid #2c2c32;
+  border-radius: 18px;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  color: #b4b4bc;
+  font-size: 14px;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  padding: 12px;
+  background: #202025;
+  color: #fff;
+  border: 1px solid #414148;
+  border-radius: 10px;
+}
+
+.admin-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-actions button,
+.admin-form button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #414148;
+  background: #202025;
+  color: #fff;
+}
+
+.admin-form button[type="submit"],
+.admin-primary {
+  background: #a3e635;
+  color: #101012;
+  border-color: #a3e635;
+  font-weight: 700;
+}
+
+.admin-danger {
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+.admin-status {
+  text-transform: capitalize;
+}
+
+@media (max-width: 900px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

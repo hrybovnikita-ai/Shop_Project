@@ -40,8 +40,8 @@ export default function Header() {
 
           <div className="feature-card">
             <ShieldCheck size={32} />
-            <h3>Secure Payment</h3>
-            <p>Protected checkout</p>
+            <h3>Account Protected</h3>
+            <p>Signed-in checkout</p>
           </div>
 
           <div className="feature-card">
@@ -51,12 +51,7 @@ export default function Header() {
           </div>
         </div>
 
-        <section className="categories" id="categories">
-          <div className="section-title">
-            <h2>Shop by Category</h2>
-            <p>Find the perfect style for every occasion.</p>
-          </div>
-        </section>
+
       </main>
     </>
   );

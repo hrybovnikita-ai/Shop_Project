@@ -1,179 +1,10 @@
+import { Link } from "react-router-dom";
 import "./Product.css";
-import { useState } from "react";
+
 import { Heart, ShoppingCart, Star, PackageOpen } from "lucide-react";
-import blackTshirtImage from "../../assets/products/black-tshirt.png";
-import blueJeansImage from "../../assets/products/blue-jeans.png";
-import urbanHoodieImage from "../../assets/products/urban-hoodie.png";
-import urbanSneakersImage from "../../assets/products/urban-sneakers.png";
 
-const products = [
-  {
-    id: 1,
-    name: "Oversized T-Shirt",
-    category: "T-Shirts",
-    price: 29.99,
-    oldPrice: 39.99,
-    rating: 4.8,
-    badge: "SALE",
-    image: blackTshirtImage,
-  },
-  {
-    id: 2,
-    name: "Urban Hoodie",
-    category: "Hoodies",
-    price: 59.99,
-    rating: 4.9,
-    badge: "NEW",
-    image: urbanHoodieImage,
-  },
-  {
-    id: 3,
-    name: "Streetwear Jacket",
-    category: "Jackets",
-    price: 89.99,
-    oldPrice: 119.99,
-    rating: 4.7,
-    badge: "SALE",
-    image:
-      "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=600&auto=format&fit=crop",
-  },
-  {
-    id: 4,
-    name: "Urban Pants",
-    category: "Pants",
-    price: 49.99,
-    rating: 4.8,
-    image: blueJeansImage,
-  },
-  {
-    id: 5,
-    name: "Urban Sneakers",
-    category: "Shoes",
-    price: 79.99,
-    oldPrice: 99.99,
-    rating: 4.9,
-    badge: "SALE",
-    image: urbanSneakersImage,
-  },
-  {
-    id: 6,
-    name: "Classic Cap",
-    category: "Accessories",
-    price: 19.99,
-    rating: 4.6,
-    badge: "NEW",
-    image:
-      "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&auto=format&fit=crop",
-  },
-
-  {
-    id: 7,
-    name: "Classic Blue Jeans",
-    category: "Jeans",
-    price: 49.99,
-    oldPrice: 69.99,
-    rating: 4.8,
-    badge: "SALE",
-    image: "/images/classic-blue-jeans.jpg",
-  },
-  {
-    id: 8,
-    name: "Black Slim Jeans",
-    category: "Jeans",
-    price: 59.99,
-    rating: 4.9,
-    badge: "NEW",
-    image: "/images/black-slim-jeans.jpg",
-  },
-  {
-    id: 9,
-    name: "Baggy Streetwear Jeans",
-    category: "Jeans",
-    price: 69.99,
-    rating: 4.7,
-    image: "/images/baggy-streetwear-jeans.jpg",
-  },
-  {
-    id: 10,
-    name: "White Sneakers",
-    category: "Shoes",
-    price: 89.99,
-    oldPrice: 119.99,
-    rating: 4.9,
-    badge: "SALE",
-    image: "/images/white-sneakers.jpg",
-  },
-  {
-    id: 11,
-    name: "Black Running Sneakers",
-    category: "Shoes",
-    price: 99.99,
-    rating: 4.8,
-    badge: "NEW",
-    image: "/images/black-running-sneakers.jpg",
-  },
-  {
-    id: 12,
-    name: "Retro Sneakers",
-    category: "Shoes",
-    price: 79.99,
-    rating: 4.7,
-    image: "/images/retro-sneakers.jpg",
-  },
-  {
-    id: 13,
-    name: "Black Oversized Hoodie",
-    category: "Hoodies",
-    price: 64.99,
-    oldPrice: 84.99,
-    rating: 4.9,
-    badge: "SALE",
-    image: "/images/black-oversized-hoodie.jpg",
-  },
-  {
-    id: 14,
-    name: "Classic Sweatshirt",
-    category: "Sweatshirts",
-    price: 44.99,
-    rating: 4.8,
-    badge: "NEW",
-    image: "/images/classic-sweatshirt.jpg",
-  },
-  {
-    id: 15,
-    name: "Zip-Up Hoodie",
-    category: "Hoodies",
-    price: 69.99,
-    rating: 4.9,
-    image: "/images/zip-up-hoodie.jpg",
-  },
-];
-
-export default function Products({ category = "All" }) {
-  const [favorites, setFavorites] = useState([]);
-  const [cart, setCart] = useState({});
-
-  // Filter products by category
-  const filteredProducts =
-    category === "All"
-      ? products
-      : products.filter((product) => product.category === category);
-
-  // Add or remove favorites
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
-  };
-
-  // Add product to cart
-  const addToCart = (id) => {
-    setCart((prev) => ({
-      ...prev,
-      [id]: (prev[id] || 0) + 1,
-    }));
-  };
-
+export default function Products({ products = [], category = "All", query, sort, favorites, cart, toggleFavorite, addToCart, onDetails, onlyFavorites, maxPrice }) {
+  const filteredProducts = products.filter(p => (category === "All" || p.category === category) && p.name.toLowerCase().includes((query || "").toLowerCase().trim()) && (!onlyFavorites || favorites.includes(p.id)) && (maxPrice == null || p.price <= maxPrice)).sort((a,b) => sort === "low" ? a.price-b.price : sort === "high" ? b.price-a.price : sort === "rating" ? (b.rating||0)-(a.rating||0) : a.id-b.id);
   return (
     <section className="products" id="products">
       <div className="products-heading">
@@ -200,7 +31,7 @@ export default function Products({ category = "All" }) {
           {filteredProducts.map((product) => (
             <article className="product-card" key={product.id}>
               <div className="product-image">
-                <img src={product.image} alt={product.name} loading="lazy" />
+                <Link to={`/product/${product.id}`}><img src={product.image} alt={product.name} loading="lazy" /></Link>
 
                 {product.badge && (
                   <span
@@ -237,7 +68,7 @@ export default function Products({ category = "All" }) {
                   </span>
                 </div>
 
-                <h3>{product.name}</h3>
+                <h3><button className="product-title" onClick={() => onDetails(product)}>{product.name}</button></h3>
 
                 <div className="product-prices">
                   <span className="product-price">
